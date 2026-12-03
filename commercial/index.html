@@ -303,6 +303,11 @@ nav#main-nav .header-instagram svg{width:18px;height:18px}
 .home-intro p{width:100%;max-width:360px;font-size:clamp(13px,3.65vw,16px);line-height:1.8;text-wrap:balance}
 .mobile-motto-break{display:block}
 }
+
+.acting-grid.grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:18px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:12px;max-width:100%;min-width:0;}
+.acting-grid.grid>div{flex:0 0 auto;scroll-snap-align:start;}
+.acting-grid .acting-portrait{height:clamp(300px,43vw,560px);width:auto;max-width:none;aspect-ratio:auto;object-fit:contain;display:block;}
+@media(max-width:720px){.acting-grid.grid{gap:12px}.acting-grid .acting-portrait{height:clamp(260px,95vw,460px);}}
 </style>
 </head>
 <body>
@@ -380,10 +385,10 @@ function ph(o,label,cls){
 }
 document.getElementById("home").innerHTML='<div class="home-intro"><div class="ph portrait">Image</div><p>I remain curious about the world and all the ways <br class="mobile-motto-break">we exist within it.</p></div>';
 function actorPage2(c){
-  const heads=[1,2,3].map(n=>'<div><img class="acting-portrait" src="/images/acting/headshot'+n+'.JPG" alt="Jiayi Li — Headshot '+n+'" decoding="async"><div class="s">Headshot 0'+n+'</div></div>').join('');
+  const heads=[1,2,3].map(n=>'<div><img class="acting-portrait" src="/images/acting/headshot'+n+'.JPG" alt="Jiayi Li — Headshot '+n+'" decoding="async"></div>').join('');
   document.getElementById("category").innerHTML=
    '<div class="pagehead"><h1>'+c.label+'</h1><p>'+c.intro+'</p></div>'+
-   '<section class="acting-section"><h2>Headshots</h2><div class="grid acting-grid">'+heads+'</div></section>'+
+   '<section class="acting-section"><h2>Headshots</h2><div class="grid acting-grid" tabindex="0" role="region" aria-label="Scrollable headshot gallery">'+heads+'</div></section>'+
    '<section class="acting-section"><h2>Acting Demo Reel</h2><div class="ph reel"><iframe src="https://player.vimeo.com/video/874466550" title="Acting demo reel" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="s acting-caption"><a href="https://vimeo.com/874466550" target="_blank" rel="noopener">Watch on Vimeo ↗</a></div></section>'+
    '<section class="acting-section"><h2>Acting CV</h2><p class="acting-caption"><a href="Jiayi_Li_Acting_CV.pdf" download>Download Acting CV (PDF) ↗</a></p></section>';
 }
