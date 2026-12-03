@@ -355,16 +355,16 @@ nav#main-nav .header-instagram svg{width:18px;height:18px}
     </div>
     <div class="view" data-view="contact" hidden>
       <div class="pagehead"><h1>Contact</h1></div>
-      <p style="max-width:30em;margin:0">Questions, collaborations and invitations are all welcome.</p>
-      <form id="cform" class="cform" novalidate>
+      <p style="max-width:30em;margin:0">Inquiries, collaborations and invitations are welcome.</p>
+      <form id="cform" class="cform" action="https://formspree.io/f/myejgjgp" method="POST" novalidate>
         <label>Name *<input name="name" autocomplete="name" required aria-required="true"></label>
         <label>Email *<input name="email" type="email" autocomplete="email" required aria-required="true"></label>
         <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
         <label>Message *<textarea name="msg" rows="6" required></textarea></label>
-        <button type="submit">Send inquiry</button><p class="cnote" id="delivery-note">Online delivery is not configured yet. This form currently opens your email app.</p>
+        <button type="submit">Send inquiry</button><p class="cnote" id="delivery-note" hidden></p>
         <p id="cnote" role="status" class="cnote"></p>
       </form>
-      <p class="rep">Or write directly to <a href="mailto:jiayili60@gmail.com">jiayili60@gmail.com</a></p>
+      <p class="rep">Alternatively, write directly to <a href="mailto:jiayili60@gmail.com">jiayili60@gmail.com</a></p>
     </div>
   </main>
 
@@ -444,10 +444,11 @@ function newsPage(){
 
 (function(){
   const f=document.getElementById("cform"),note=document.getElementById("cnote");
-  const FORM_ENDPOINT=""; // Set to your verified Formspree endpoint.
+  const FORM_ENDPOINT="https://formspree.io/f/myejgjgp"; // Set to your verified Formspree endpoint.
   if(FORM_ENDPOINT)document.getElementById("delivery-note").hidden=true;
   f.addEventListener("submit",async function(e){
     e.preventDefault();
+    if(f.querySelector("button").disabled)return;
     let bad=null;
     ["name","email","msg"].forEach(function(k){
       const el=f.elements[k],v=el.value.trim();
@@ -460,7 +461,7 @@ function newsPage(){
     const ph=f.elements.phone.value.trim();const body=(msg?msg+"\n\n":"")+n+"\n"+em+(ph?"\n"+ph:"");
     if(FORM_ENDPOINT){
       const button=f.querySelector('button');button.disabled=true;note.textContent="Sending…";
-      try{const data=new FormData(f);data.append('subject','Website inquiry from '+n);const res=await fetch(FORM_ENDPOINT,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!res.ok)throw Error('Delivery failed');note.textContent="Thank you. Your inquiry has been sent.";f.reset();}catch(err){note.textContent="Unable to send. Please try again or email directly.";}finally{button.disabled=false;}return;
+      try{const data=new FormData(f);data.append('subject','Website inquiry from '+n);const res=await fetch(FORM_ENDPOINT,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!res.ok)throw Error('Delivery failed');note.textContent="Thank you for your message. Your inquiry has been successfully submitted.";f.reset();}catch(err){note.textContent="Unable to send your inquiry. Please try again or write directly to the email address below.";}finally{button.disabled=false;}return;
     }
     location.href="mailto:jiayili60@gmail.com?subject="+encodeURIComponent("Website inquiry from "+n)+"&body="+encodeURIComponent(body);
     note.innerHTML='Your email app should open with the message ready to send. Alternatively, write directly to <a href="mailto:jiayili60@gmail.com">jiayili60@gmail.com</a>.';
