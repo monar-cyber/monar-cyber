@@ -377,7 +377,7 @@ const cat=function(id){return cats.filter(function(c){return c.id===id})[0]};
 function ph(o,label,cls){
   return '<div class="ph '+(cls||"")+'" role="img" aria-label="'+label+'">'+(o.img?'<img src="'+o.img+'" alt="">':label)+'</div>';
 }
-document.getElementById("home").innerHTML='<div class="home-intro"><div class="ph portrait">Image</div><p>I remain curious about the world <br class="mobile-motto-break">and all the ways we exist within it.</p></div>';
+document.getElementById("home").innerHTML='<div class="home-intro"><div class="ph portrait">Image</div><p>I remain curious about the world and all the ways <br class="mobile-motto-break">we exist within it.</p></div>';
 function actorPage2(c){
   const heads=[1,2,3].map(n=>'<div><div class="ph acting-portrait" role="img" aria-label="Headshot '+n+' placeholder">Headshot '+n+'</div><div class="s">Headshot 0'+n+'</div></div>').join('');
   document.getElementById("category").innerHTML=
