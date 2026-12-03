@@ -270,6 +270,22 @@ header .name{font-family:var(--sans);font-size:18px;font-weight:300;letter-spaci
 .proj .ref-bottom .film-poster img{width:100%;height:auto;display:block;object-fit:contain}
 nav .header-instagram{display:inline-flex;align-items:center;justify-content:center;color:var(--text);border-bottom:0;min-width:20px}
 nav .header-instagram:hover{opacity:.65}
+
+/* Mobile navigation and route focus */
+main#main:focus{outline:none}
+.project-arrow svg{display:block;width:20px;height:20px}
+@media(max-width:720px){
+.wrap{padding-inline:20px}
+header{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px 0 18px}
+header .name{font-size:18px}
+nav#main-nav{display:flex;width:100%;flex-wrap:wrap;gap:8px 14px;font-size:13px;align-items:center}
+nav#main-nav a{white-space:nowrap}
+.pagehead{padding:24px 0 22px}
+.grid{gap:32px}
+.project-link .project-arrow{flex-shrink:0}
+.proj .film-heading{gap:12px;margin:28px 0 32px}
+.proj .film-heading h1{font-size:clamp(25px,7vw,36px);overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -360,7 +376,7 @@ function category(id){
   if(!works.some(w=>w.c===id)){document.getElementById("category").innerHTML='<div class="pagehead"><h1>'+c.label+'</h1><p>'+c.intro+'</p></div><p>Selected projects coming soon.</p><a href="#contact">Inquiries ↗</a>';return;}
   document.getElementById("category").innerHTML=
    '<div class="pagehead"><h1>'+c.label+'</h1><p>'+c.intro+'</p></div><div class="'+(id==="screenplay"?"texts":"grid")+'">'+
-   works.map(function(w,i){return (w.c===id||(w.also||[]).indexOf(id)>-1)?'<a class="project-link" href="#work-'+(i+1)+'" aria-label="View project: '+w.t+'">'+(id==="screenplay"?'':ph(w,"Still for "+w.t))+'<div class="project-open"><div class="t">'+w.t+'</div><span class="project-arrow" aria-hidden="true">↗</span></div><div class="s">'+w.y+', '+w.f+'</div>'+(id==="screenplay"&&w.log?'<p class="log">'+w.log+'</p>':'')+'</a>':""}).join("")+'</div>';
+   works.map(function(w,i){return (w.c===id||(w.also||[]).indexOf(id)>-1)?'<a class="project-link" href="#work-'+(i+1)+'" aria-label="View project: '+w.t+'">'+(id==="screenplay"?'':ph(w,(w.t==='Where She Should Cry, She Stops'?"Conceptual image for ":"Still for ")+w.t))+'<div class="project-open"><div class="t">'+w.t+'</div><span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M8 5h11v11"/></svg></span></div><div class="s">'+w.y+', '+w.f+'</div>'+(id==="screenplay"&&w.log?'<p class="log">'+w.log+'</p>':'')+'</a>':""}).join("")+'</div>';
 }
 // Add actual still URLs, poster, statement, trailerEmbed, runtime, country, dialogue and credits here.
 works[0].trailerEmbed = "https://player.vimeo.com/video/1087168174";
@@ -373,7 +389,7 @@ Object.assign(works[3], {"img": "images/film/just-a-little-longer/just-a-little-
 works[1].hideTrailer = true;
 works[2].hideTrailer = true;
 works[2].credits = [["Written, Directed and Edited by", "JIAYI LI"]];
-Object.assign(works[4], {img:"images/film/when-she-should-cry/when-she-should-cry-conceptual.jpeg"});
+Object.assign(works[4], {img:"images/film/when-she-should-cry/when-she-should-cry-conceptual.jpeg?v=20261203"});
 function project(n){
  const i=n-1,w=works[i],c=cat(w.c),sib=works.map((x,k)=>k).filter(k=>works[k].c===w.c),p=sib[sib.indexOf(i)-1],nx=sib[sib.indexOf(i)+1];
  const slides=w.stills?.length?w.stills:(w.img?[w.img,null,null]:[null,null,null]);
