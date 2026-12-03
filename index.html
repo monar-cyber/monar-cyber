@@ -369,6 +369,7 @@ Object.assign(works[1],{runtime:"6′ 47″",country:"USA",dialogue:"English",cr
 // Uploaded film assets (relative to index.html).
 Object.assign(works[0], {img:"images/film/ayi/ayi-still1.jpg", stills:["images/film/ayi/ayi-still1.jpg","images/film/ayi/ayi-still2.jpg.jpg","images/film/ayi/ayi-still3.jpg"], poster:"images/film/ayi/ayi-poster.png"});
 Object.assign(works[1], {img:"images/film/purple-lingerie/Purple%20Lingerie_02.jpg", stills:["images/film/purple-lingerie/Purple%20Lingerie_02.jpg","images/film/purple-lingerie/Purple%20Lingerie_01.jpg","images/film/purple-lingerie/Purple%20Lingerie_03.jpg"], hidePoster:true});
+Object.assign(works[3], {"img": "images/film/just-a-little-longer/just-a-little-longer_still1.jpeg", "stills": ["images/film/just-a-little-longer/just-a-little-longer_still1.jpeg", "images/film/just-a-little-longer/just-a-little-longer_still2.jpeg", "images/film/just-a-little-longer/just-a-little-longer_still3.jpeg"], "poster": "images/film/just-a-little-longer/%E5%8D%97%E6%96%B9%E5%80%99%E8%AF%8A%E5%AE%A4_%E7%AB%96%E7%89%88%E6%B5%B7%E6%8A%A5.png"});
 function project(n){
  const i=n-1,w=works[i],c=cat(w.c),sib=works.map((x,k)=>k).filter(k=>works[k].c===w.c),p=sib[sib.indexOf(i)-1],nx=sib[sib.indexOf(i)+1];
  const slides=w.stills?.length?w.stills:(w.img?[w.img,null,null]:[null,null,null]);
