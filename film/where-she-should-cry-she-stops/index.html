@@ -310,6 +310,8 @@ nav#main-nav .header-instagram svg{width:18px;height:18px}
 @media(max-width:720px){.acting-grid.grid{gap:12px}.acting-grid .acting-portrait{height:clamp(260px,95vw,460px);}}
 
 .news{display:block;max-width:900px;gap:0}.news article,.news article:last-child{display:block;padding:26px 0;border-bottom:1px solid #e5e5e5}.news article:first-child{padding-top:0}.news article:last-child{border-bottom:0}.news article p{margin-top:10px}.news article time{display:block;margin-bottom:8px;color:#777}
+
+.about .about-headshot{display:block;width:100%;height:auto;object-fit:contain;align-self:start}.about-credentials h2{font-size:15px;font-weight:500;margin:28px 0 12px}.about-credentials .cv{margin:0}.about-credentials .cv li{grid-template-columns:minmax(0,1fr) auto;gap:16px;border:0;padding:9px 0}.about-credentials strong{font-weight:500}.cv-course{color:#555}.about-credentials time{color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}@media(max-width:600px){.about .about-headshot{max-width:320px}.about-credentials .cv li{gap:10px}.about-credentials time{font-size:12px}}
 </style>
 <style>.news .news-summary{margin-top:8px;line-height:1.7}.news .news-jury{border-left:1px solid #aaa;margin:20px 0;padding:4px 0 4px 18px}.news-jury span,.news-jury cite,.news-source{font-size:12px;color:#666}.news .news-jury p{font-style:italic;margin:10px 0}.news-jury cite{font-style:normal}.news-source{display:inline-block;margin-top:12px}</style>
 </head>
@@ -337,7 +339,7 @@ nav#main-nav .header-instagram svg{width:18px;height:18px}
     <div class="view" data-view="about" hidden>
       <div class="pagehead"><h1>About</h1></div>
       <div class="about">
-        <div class="ph portrait" role="img" aria-label="Portrait placeholder">Portrait</div>
+        <img class="about-headshot" src="/images/about/Jiayi%20Li_headshot.png" alt="Jiayi Li portrait">
         <div>
           <p>Jiayi Li is a Chinese filmmaker, writer, actress, and interdisciplinary artist based in New York. Her creative practice is informed by her cross-cultural experiences of living, studying, and working across China, Australia, and the United States.</p>
           <p>She studied Film Directing and Screenwriting at Columbia University’s School of the Arts and holds a Bachelor’s degree in Architectural Design from RMIT University. Her interdisciplinary background informs a cinematic language rooted in spatial storytelling, visual composition, and the relationship between individuals and their environments.</p>
@@ -347,7 +349,7 @@ nav#main-nav .header-instagram svg{width:18px;height:18px}
           <p>Jiayi began her career as an actress, working across independent cinema and television productions in both China and the United States. Her screen credits include leading roles in independent films and supporting roles in television productions for WeTV, Mango TV, and Shanghai Media Group (SMG). She received training in screen acting at the Shanghai Theatre Academy, Shakespearean performance at the Victorian College of the Arts in Melbourne, and scene study at Columbia University. She continues to pursue acting alongside filmmaking, drawing on her experience on both sides of the camera to explore character psychology, emotional nuance, and physical expression.</p>
           <p>Beyond directing, writing, and acting, Jiayi’s professional practice extends to producing, casting, and film education. She has served as a teaching assistant at Columbia University, contributing to both practical filmmaking and academic studies in cinema.</p>
           <p>Fluent in Mandarin Chinese and English, she is open to international creative collaborations across film, television, commercial productions, and interdisciplinary arts.</p>
-          <h2 style="font-size:15px;font-weight:500;margin-top:28px">EDUCATION</h2><ul class="cv"><li><span></span>Columbia University — Film MFA, Directing &amp; Screenwriting</li><li><span></span>RMIT University — Bachelor of Architectural Design</li></ul><h2 style="font-size:15px;font-weight:500;margin-top:24px">PROFESSIONAL TRAINING</h2><ul class="cv"><li><span></span>Beijing Film Academy — Directing Program</li><li><span></span>Columbia University — Scene Study, Acting Workshop with Gisela Cadenas</li><li><span></span>University of Melbourne, Victorian College of the Arts — Shakespeare Workshop</li><li><span></span>Shanghai Theatre Academy — Acting on the Screen</li></ul>
+          <div class="about-credentials"><h2>EDUCATION</h2><ul class="cv"><li><div><strong>Columbia University</strong><div class="cv-course">MFA in Film, Directing &amp; Screenwriting</div></div><time>2023–2027</time></li><li><div><strong>RMIT University</strong><div class="cv-course">Bachelor of Architectural Design</div></div><time>2013–2016</time></li></ul><h2>PROFESSIONAL TRAINING</h2><ul class="cv"><li><div><strong>Columbia University</strong><div class="cv-course">Scene Study — Acting Workshop with Gisela Cadenas</div></div><time>2026</time></li><li><div><strong>Beijing Film Academy</strong><div class="cv-course">Directing Program</div></div><time>2018–2019</time></li><li><div><strong>Shanghai Theatre Academy</strong><div class="cv-course">Acting on the Screen</div></div><time>2016</time></li><li><div><strong>University of Melbourne</strong><div class="cv-course">Victorian College of the Arts — Shakespeare Workshop</div></div><time>2016</time></li></ul></div>
         </div>
       </div>
     </div>
@@ -461,7 +463,7 @@ function newsPage(){
       try{const data=new FormData(f);data.append('subject','Website inquiry from '+n);const res=await fetch(FORM_ENDPOINT,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!res.ok)throw Error('Delivery failed');note.textContent="Thank you. Your inquiry has been sent.";f.reset();}catch(err){note.textContent="Unable to send. Please try again or email directly.";}finally{button.disabled=false;}return;
     }
     location.href="mailto:jiayili60@gmail.com?subject="+encodeURIComponent("Website inquiry from "+n)+"&body="+encodeURIComponent(body);
-    note.textContent="Your email app should open with the message ready to send. If nothing opens, write to jiayili60@gmail.com.";
+    note.innerHTML='Your email app should open with the message ready to send. Alternatively, write directly to <a href="mailto:jiayili60@gmail.com">jiayili60@gmail.com</a>.';
   });
 })();
 const routePaths = {"home": "/", "film": "/film/", "actor": "/acting/", "commercials": "/commercial/", "cross-media": "/art/", "news": "/news/", "about": "/about/", "contact": "/contact/", "work-1": "/film/ayi/", "work-2": "/film/purple-lingerie/", "work-3": "/film/siren-on-the-other-side/", "work-4": "/film/just-a-little-longer/", "work-5": "/film/where-she-should-cry-she-stops/"};
