@@ -268,6 +268,8 @@ header .name{font-family:var(--sans);font-size:18px;font-weight:300;letter-spaci
 .proj .ref-bottom .ref-poster{padding:0}
 .proj .ref-bottom .film-poster:has(img){aspect-ratio:auto;display:block;width:80%;max-width:400px;margin:0 auto 0 0}
 .proj .ref-bottom .film-poster img{width:100%;height:auto;display:block;object-fit:contain}
+nav .header-instagram{display:inline-flex;align-items:center;justify-content:center;color:var(--text);border-bottom:0;min-width:20px}
+nav .header-instagram:hover{opacity:.65}
 </style>
 </head>
 <body>
@@ -282,6 +284,7 @@ header .name{font-family:var(--sans);font-size:18px;font-weight:300;letter-spaci
       <a href="#news" data-nav="news">News</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#contact" data-nav="contact">Contact</a>
+      <a class="header-instagram" href="https://www.instagram.com/jiayilii/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </nav>
   </header>
 
@@ -323,12 +326,6 @@ header .name{font-family:var(--sans);font-size:18px;font-weight:300;letter-spaci
   </main>
 
   <footer>
-    <ul class="social">
-      <li><a href="https://www.instagram.com/jiayilii/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
-
-      
-      <li><a href="https://www.linkedin.com/in/jiayi-li-2b27a378" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M12 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="8" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a></li>
-    </ul>
     <span class="footer-name">© 2026 Jiayi Li. All rights reserved.</span>
   </footer>
 </div>
@@ -431,7 +428,7 @@ function route(first){
   else if(h==="contact"){view="contact";navKey="contact";title="Contact";}
   else{view="home";title="Director, Actor, Writer, Cross-media Artist";}
   document.querySelectorAll(".view").forEach(function(v){v.hidden=v.dataset.view!==view});
-  document.querySelectorAll("nav a").forEach(function(a){
+  document.querySelectorAll("nav a[data-nav]").forEach(function(a){
     if(a.dataset.nav===navKey)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
   document.title=view==="home"?SITE+" — "+title:title+" — "+SITE;
