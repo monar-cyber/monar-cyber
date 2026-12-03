@@ -286,6 +286,22 @@ nav#main-nav a{white-space:nowrap}
 .proj .film-heading{gap:12px;margin:28px 0 32px}
 .proj .film-heading h1{font-size:clamp(25px,7vw,36px);overflow-wrap:anywhere}
 }
+
+/* Compact mobile masthead; desktop navigation unchanged. */
+@media(max-width:720px){
+header{position:relative;gap:18px;padding-right:0}
+header .name{padding-right:32px}
+nav#main-nav{flex-wrap:nowrap;justify-content:space-between;gap:0;font-size:clamp(10px,3.15vw,13px)}
+nav#main-nav .header-instagram{position:absolute;right:0;top:22px;width:24px;height:28px}
+nav#main-nav .header-instagram svg{width:18px;height:18px}
+}
+
+/* Balanced homepage motto on phones only. */
+.mobile-motto-break{display:none}
+@media(max-width:720px){
+.home-intro p{width:100%;max-width:360px;font-size:clamp(13px,3.65vw,16px);line-height:1.8;text-wrap:balance}
+.mobile-motto-break{display:block}
+}
 </style>
 </head>
 <body>
@@ -361,7 +377,7 @@ const cat=function(id){return cats.filter(function(c){return c.id===id})[0]};
 function ph(o,label,cls){
   return '<div class="ph '+(cls||"")+'" role="img" aria-label="'+label+'">'+(o.img?'<img src="'+o.img+'" alt="">':label)+'</div>';
 }
-document.getElementById("home").innerHTML='<div class="home-intro"><div class="ph portrait">Image</div><p>I remain curious about the world and all the ways we exist within it.</p></div>';
+document.getElementById("home").innerHTML='<div class="home-intro"><div class="ph portrait">Image</div><p>I remain curious about the world <br class="mobile-motto-break">and all the ways we exist within it.</p></div>';
 function actorPage2(c){
   const heads=[1,2,3].map(n=>'<div><div class="ph acting-portrait" role="img" aria-label="Headshot '+n+' placeholder">Headshot '+n+'</div><div class="s">Headshot 0'+n+'</div></div>').join('');
   document.getElementById("category").innerHTML=
