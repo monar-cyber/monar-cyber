@@ -402,7 +402,7 @@ function ph(o,label,cls){
 }
 document.getElementById("home").innerHTML='<div class="home-intro"><div class="ph portrait">Image</div><p>I remain curious about the world and all the ways <br class="mobile-motto-break">we exist within it.</p></div>';
 function actorPage2(c){
-  const heads=[1,2,3].map(n=>'<div><img class="acting-portrait" src="/images/acting/headshot'+n+'.JPG" alt="Jiayi Li — Headshot '+n+'" decoding="async"></div>').join('');
+  const heads=[2,1,3].map((n,i)=>'<div><img class="acting-portrait" src="/images/acting/headshot'+n+'.JPG" alt="Jiayi Li — Headshot '+(i+1)+'" decoding="async"></div>').join('');
   document.getElementById("category").innerHTML=
    '<div class="pagehead"><h1>'+c.label+'</h1><p>'+c.intro+'</p></div>'+
    '<section class="acting-section"><h2>Headshots</h2><div class="grid acting-grid" tabindex="0" role="region" aria-label="Scrollable headshot gallery">'+heads+'</div><div class="headshot-dots" role="group" aria-label="Choose headshot"><button type="button" aria-label="Headshot 1" aria-current="true"></button><button type="button" aria-label="Headshot 2" aria-current="false"></button><button type="button" aria-label="Headshot 3" aria-current="false"></button></div></section>'+
