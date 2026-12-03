@@ -197,7 +197,7 @@ header .name{font-size:22px;font-weight:400;letter-spacing:.04em}
 .acting-section{margin:0 0 clamp(32px,5vw,64px)}
 .acting-section h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:300;line-height:1.15;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .acting-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.acting-grid .acting-portrait{aspect-ratio:4/5}
+.acting-grid .acting-portrait{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;display:block}
 .acting-grid .s,.acting-caption{margin-top:12px;color:var(--muted);font-size:15px}
 .acting-sub{color:var(--muted);font-size:15px;margin-bottom:8px}
 @media(max-width:720px){.acting-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -380,7 +380,7 @@ function ph(o,label,cls){
 }
 document.getElementById("home").innerHTML='<div class="home-intro"><div class="ph portrait">Image</div><p>I remain curious about the world and all the ways <br class="mobile-motto-break">we exist within it.</p></div>';
 function actorPage2(c){
-  const heads=[1,2,3].map(n=>'<div><div class="ph acting-portrait" role="img" aria-label="Headshot '+n+' placeholder">Headshot '+n+'</div><div class="s">Headshot 0'+n+'</div></div>').join('');
+  const heads=[1,2,3].map(n=>'<div><img class="acting-portrait" src="/images/acting/headshot'+n+'.JPG" alt="Jiayi Li — Headshot '+n+'" decoding="async"><div class="s">Headshot 0'+n+'</div></div>').join('');
   document.getElementById("category").innerHTML=
    '<div class="pagehead"><h1>'+c.label+'</h1><p>'+c.intro+'</p></div>'+
    '<section class="acting-section"><h2>Headshots</h2><div class="grid acting-grid">'+heads+'</div></section>'+
