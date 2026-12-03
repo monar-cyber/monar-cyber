@@ -324,6 +324,11 @@ nav#main-nav .header-instagram svg{width:18px;height:18px}
 .headshot-dots button::after{content:"";width:6px;height:6px;border-radius:50%;background:#ccc}
 .headshot-dots button[aria-current="true"]::after{background:#222}
 }
+
+/* Use system glyphs for pinyin accents; keep Jost for the rest of the site. */
+@font-face{font-family:PinyinAccent;src:local("Arial"),local("Helvetica Neue"),local("Liberation Sans");font-weight:100 900;unicode-range:U+0101,U+00ED;}
+@font-face{font-family:PinyinAccent;src:local("Arial Italic"),local("Helvetica Neue Italic"),local("Liberation Sans Italic");font-style:italic;font-weight:100 900;unicode-range:U+0101,U+00ED;}
+:root{--serif:PinyinAccent,"Jost","Helvetica Neue",Arial,sans-serif;--sans:PinyinAccent,"Jost","Helvetica Neue",Arial,sans-serif;}
 </style>
 <style>.news .news-summary{margin-top:8px;line-height:1.7}.news .news-jury{border-left:1px solid #aaa;margin:20px 0;padding:4px 0 4px 18px}.news-jury span,.news-jury cite,.news-source{font-size:12px;color:#666}.news .news-jury p{font-style:italic;margin:10px 0}.news-jury cite{font-style:normal}.news-source{display:inline-block;margin-top:12px}</style>
 </head>
