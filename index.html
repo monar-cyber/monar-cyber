@@ -263,6 +263,11 @@ nav a[aria-current="page"]{border-bottom-color:transparent;text-decoration:under
 header .name{font-family:var(--sans);font-size:18px;font-weight:300;letter-spacing:normal;line-height:inherit;white-space:nowrap}
 @media(max-width:480px){header .name{font-size:15px}}
 .film-gallery .ph:has(img), .ref-poster .ph:has(img){background:transparent}.film-gallery .ph img,.ref-poster .ph img{object-fit:contain}
+
+/* Align poster with synopsis and awards heading. Preserve native image proportions. */
+.proj .ref-bottom .ref-poster{padding:0}
+.proj .ref-bottom .film-poster:has(img){aspect-ratio:auto;display:block}
+.proj .ref-bottom .film-poster img{width:100%;height:auto;display:block;object-fit:contain}
 </style>
 </head>
 <body>
