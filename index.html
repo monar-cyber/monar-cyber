@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jiayi Li — Director, Actor, Writer, Cross-media Artist</title>
@@ -455,8 +456,12 @@ function newsPage(){
     note.textContent="Your email app should open with the message ready to send. If nothing opens, write to jiayili60@gmail.com.";
   });
 })();
+const routePaths = {"home": "/", "film": "/film/", "actor": "/acting/", "commercials": "/commercial/", "cross-media": "/art/", "news": "/news/", "about": "/about/", "contact": "/contact/", "work-1": "/film/ayi/", "work-2": "/film/purple-lingerie/", "work-3": "/film/siren-on-the-other-side/", "work-4": "/film/just-a-little-longer/", "work-5": "/film/where-she-should-cry-she-stops/"};
 function route(first){
-  let h=location.hash.replace("#","")||"home",view,navKey,title;
+  let legacy=location.hash.slice(1), path;
+  path=location.pathname.replace(/\/+$/, "") || "/";
+  let h=(legacy && routePaths[legacy] ? legacy : Object.keys(routePaths).find(k=>(routePaths[k].replace(/\/+$/, "")||"/")===path))||"home",view,navKey,title;
+  if(legacy && routePaths[legacy]) history.replaceState(null,"",routePaths[h]);
   const m=/^work-(\d+)$/.exec(h);
   if(m&&works[+m[1]-1]){const w=works[+m[1]-1];view="project";navKey=w.c;title=w.t;project(+m[1]);}
   else if(cat(h)){view="category";navKey=h;title=cat(h).label;category(h);}
@@ -468,11 +473,18 @@ function route(first){
   document.querySelectorAll("nav a[data-nav]").forEach(function(a){
     if(a.dataset.nav===navKey)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{const k=a.getAttribute('href').slice(1);if(routePaths[k])a.setAttribute('href',routePaths[k]);});
   document.title=view==="home"?SITE+" — "+title:title+" — "+SITE;
   window.scrollTo(0,0);
   if(!first)document.getElementById("main").focus({preventScroll:true});
 }
 window.addEventListener("hashchange",function(){route(false)});
+window.addEventListener("popstate",function(){route(false)});
+document.addEventListener("click",function(e){
+ const a=e.target.closest('a'); if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;
+ const p=a.getAttribute('href'); if(!Object.values(routePaths).includes(p))return;
+ e.preventDefault(); if(location.pathname!==p)history.pushState(null,"",p); route(false);
+});
 route(true);
 </script>
 </body>
